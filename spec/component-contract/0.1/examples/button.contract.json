@@ -1,0 +1,352 @@
+{
+  "$schema": "https://draw-a-button.dev/component-contract/0.1/schema.json",
+  "contract": "0.1",
+  "component": {
+    "id": "button",
+    "name": "Button",
+    "version": "1.0.0",
+    "status": "stable",
+    "description": "Starts an action. Use a link when the action only navigates.",
+    "guidelines": "button.md",
+    "source": {
+      "generator": "draw-a-button",
+      "sketch": "pill",
+      "colour": "#FF5A36",
+      "background": "#FAFAF9"
+    }
+  },
+  "properties": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Visible text of the button.",
+      "rules": [
+        "Sentence case",
+        "Verb first, such as \"Add money\"",
+        "Two or three words"
+      ],
+      "platforms": {
+        "ios": "title",
+        "compose": "text"
+      }
+    },
+    "variant": {
+      "type": "enum",
+      "values": [
+        "primary",
+        "secondary",
+        "tertiary"
+      ],
+      "default": "primary",
+      "description": "Visual emphasis."
+    },
+    "size": {
+      "type": "enum",
+      "values": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "default": "medium",
+      "description": "Height and type size."
+    },
+    "icon": {
+      "type": "icon",
+      "description": "Optional leading icon."
+    },
+    "iconOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hides the label and shows only the icon."
+    },
+    "ariaLabel": {
+      "type": "string",
+      "description": "Accessible name when the label is hidden."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Blocks interaction and dims the button."
+    },
+    "onPress": {
+      "type": "event",
+      "description": "Fires on click, tap, Enter or Space."
+    }
+  },
+  "variants": {
+    "primary": {
+      "description": "The one main action in a view.",
+      "usage": "One per view.",
+      "states": {
+        "default": {
+          "background": "{component.button.color.background.primary.default}",
+          "text": "{component.button.color.text.primary}"
+        },
+        "hover": {
+          "background": "{component.button.color.background.primary.hover}",
+          "text": "{component.button.color.text.primary}"
+        },
+        "pressed": {
+          "background": "{component.button.color.background.primary.pressed}",
+          "text": "{component.button.color.text.primary}"
+        },
+        "focus": {
+          "background": "{component.button.color.background.primary.default}",
+          "text": "{component.button.color.text.primary}",
+          "focusRing": "{component.button.color.focus}"
+        },
+        "disabled": {
+          "background": "{component.button.color.background.disabled}",
+          "text": "{component.button.color.text.disabled}"
+        }
+      }
+    },
+    "secondary": {
+      "description": "An alternative action next to a primary.",
+      "states": {
+        "default": {
+          "text": "{component.button.color.text.secondary}",
+          "border": "{component.button.color.border.secondary}"
+        },
+        "hover": {
+          "background": "{component.button.color.background.subtle}",
+          "text": "{component.button.color.text.secondary}",
+          "border": "{component.button.color.border.secondary}"
+        },
+        "pressed": {
+          "background": "{component.button.color.background.subtle}",
+          "text": "{component.button.color.text.secondary}",
+          "border": "{component.button.color.border.secondary}"
+        },
+        "focus": {
+          "text": "{component.button.color.text.secondary}",
+          "border": "{component.button.color.border.secondary}",
+          "focusRing": "{component.button.color.focus}"
+        },
+        "disabled": {
+          "text": "{component.button.color.text.disabled}",
+          "border": "{component.button.color.text.disabled}"
+        }
+      }
+    },
+    "tertiary": {
+      "description": "Low-emphasis actions such as Skip or Edit.",
+      "states": {
+        "default": {
+          "text": "{component.button.color.text.secondary}"
+        },
+        "hover": {
+          "background": "{component.button.color.background.subtle}",
+          "text": "{component.button.color.text.secondary}"
+        },
+        "pressed": {
+          "background": "{component.button.color.background.subtle}",
+          "text": "{component.button.color.text.secondary}"
+        },
+        "focus": {
+          "text": "{component.button.color.text.secondary}",
+          "focusRing": "{component.button.color.focus}"
+        },
+        "disabled": {
+          "text": "{component.button.color.text.disabled}"
+        }
+      }
+    }
+  },
+  "tokens": {
+    "component": {
+      "button": {
+        "radius": {
+          "$type": "dimension",
+          "$value": "999px",
+          "$description": "From a pill sketch."
+        },
+        "color": {
+          "background": {
+            "primary": {
+              "default": {
+                "$type": "color",
+                "$value": "#FF5A36"
+              },
+              "hover": {
+                "$type": "color",
+                "$value": "#FF6E4E"
+              },
+              "pressed": {
+                "$type": "color",
+                "$value": "#FF7E62"
+              }
+            },
+            "subtle": {
+              "$type": "color",
+              "$value": "#F6ECE8",
+              "$description": "Hover and pressed fill for secondary and tertiary."
+            },
+            "disabled": {
+              "$type": "color",
+              "$value": "#E6E6E5"
+            }
+          },
+          "text": {
+            "primary": {
+              "$type": "color",
+              "$value": "#111214"
+            },
+            "secondary": {
+              "$type": "color",
+              "$value": "#C6462A"
+            },
+            "disabled": {
+              "$type": "color",
+              "$value": "#9B9B9A"
+            }
+          },
+          "border": {
+            "secondary": {
+              "$type": "color",
+              "$value": "#C6462A"
+            }
+          },
+          "focus": {
+            "$type": "color",
+            "$value": "#C6462A",
+            "$description": "Focus ring, 2px, offset 3px."
+          }
+        },
+        "height": {
+          "small": {
+            "$type": "dimension",
+            "$value": "32px"
+          },
+          "medium": {
+            "$type": "dimension",
+            "$value": "44px"
+          },
+          "large": {
+            "$type": "dimension",
+            "$value": "52px"
+          }
+        },
+        "font": {
+          "size": {
+            "small": {
+              "$type": "dimension",
+              "$value": "13px"
+            },
+            "medium": {
+              "$type": "dimension",
+              "$value": "15px"
+            },
+            "large": {
+              "$type": "dimension",
+              "$value": "17px"
+            }
+          },
+          "weight": {
+            "$type": "fontWeight",
+            "$value": 500
+          }
+        },
+        "target": {
+          "min": {
+            "$type": "dimension",
+            "$value": "44px",
+            "$description": "Minimum hit area. Small adds it around the visible button."
+          }
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "standard": "WCAG 2.2 AA",
+    "role": "button",
+    "name": "label, or ariaLabel when iconOnly is true",
+    "keyboard": [
+      {
+        "key": "Enter",
+        "action": "onPress"
+      },
+      {
+        "key": "Space",
+        "action": "onPress"
+      },
+      {
+        "key": "Tab",
+        "action": "moves focus"
+      }
+    ],
+    "rules": [
+      {
+        "id": "label-contrast",
+        "criterion": "1.4.3",
+        "requirement": "Primary label has at least 4.5:1 on its fill.",
+        "check": {
+          "type": "contrast",
+          "foreground": "{component.button.color.text.primary}",
+          "background": "{component.button.color.background.primary.default}",
+          "min": 4.5
+        }
+      },
+      {
+        "id": "label-contrast-pressed",
+        "criterion": "1.4.3",
+        "requirement": "Primary label keeps 4.5:1 when pressed.",
+        "check": {
+          "type": "contrast",
+          "foreground": "{component.button.color.text.primary}",
+          "background": "{component.button.color.background.primary.pressed}",
+          "min": 4.5
+        }
+      },
+      {
+        "id": "text-contrast",
+        "criterion": "1.4.3",
+        "requirement": "Secondary and tertiary text has at least 4.5:1 on the page.",
+        "check": {
+          "type": "contrast",
+          "foreground": "{component.button.color.text.secondary}",
+          "background": "#FAFAF9",
+          "min": 4.5
+        }
+      },
+      {
+        "id": "focus-visible",
+        "criterion": "1.4.11",
+        "requirement": "The focus ring has at least 3:1 on the page.",
+        "check": {
+          "type": "contrast",
+          "foreground": "{component.button.color.focus}",
+          "background": "#FAFAF9",
+          "min": 3
+        }
+      },
+      {
+        "id": "target-size",
+        "criterion": "2.5.8",
+        "requirement": "Every button has a hit area of at least 44 by 44px.",
+        "check": {
+          "type": "minSize",
+          "token": "{component.button.target.min}",
+          "min": 44
+        }
+      },
+      {
+        "id": "icon-only-name",
+        "criterion": "4.1.2",
+        "requirement": "An icon-only button has an accessible name.",
+        "check": {
+          "type": "requiredWhen",
+          "property": "ariaLabel",
+          "when": {
+            "iconOnly": true
+          }
+        }
+      },
+      {
+        "id": "one-primary",
+        "criterion": "3.2.4",
+        "requirement": "Use one primary button per view so the main action is consistent."
+      }
+    ]
+  }
+}

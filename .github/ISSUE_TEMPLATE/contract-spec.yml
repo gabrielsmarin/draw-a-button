@@ -1,0 +1,10 @@
+name: Contract spec
+description: Feedback or a proposal for the Component Contract spec.
+labels: [spec]
+body:
+  - type: dropdown
+    attributes: { label: Part, options: [properties, variants, tokens, accessibility, mappings, other] }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Proposal, description: What should change, and a component that needs it. }
+    validations: { required: true }

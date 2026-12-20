@@ -1,0 +1,10 @@
+{
+  "name": "draw-a-button",
+  "version": "0.1.0",
+  "description": "<draw-a-button>: a web component where people sketch a button and get its whole system.",
+  "type": "module",
+  "exports": { ".": "./src/draw-a-button.js" },
+  "files": ["src"],
+  "dependencies": { "@draw-a-button/core": "workspace:*" },
+  "license": "MIT"
+}

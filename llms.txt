@@ -1,0 +1,7 @@
+# Draw a Button
+> Sketch a button and pick one colour; get an accessible button system: DTCG tokens, a JSON contract and Markdown guidelines.
+
+- [README](README.md)
+- [Core API](packages/core/src/index.js)
+- [Contract schema](spec/component-contract/0.1/schema.json)
+- [Agent guide](AGENTS.md)

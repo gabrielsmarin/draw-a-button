@@ -1,0 +1,12 @@
+{
+  "name": "@draw-a-button/core",
+  "version": "0.1.0",
+  "description": "Turn a hand-drawn button and one colour into an accessible button system: tokens, contract and guidelines.",
+  "type": "module",
+  "exports": { ".": "./src/index.js" },
+  "files": ["src"],
+  "sideEffects": false,
+  "scripts": { "test": "node --test test/*.test.js" },
+  "keywords": ["design-system", "design-tokens", "dtcg", "accessibility", "wcag", "button"],
+  "license": "MIT"
+}

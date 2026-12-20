@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://draw-a-button.dev/component-contract/0.1/schema.json",
+  "title": "Component Contract 0.1",
+  "type": "object",
+  "required": ["contract", "component", "properties", "variants", "tokens", "accessibility"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "contract": { "const": "0.1" },
+    "component": {
+      "type": "object",
+      "required": ["id", "name", "version", "status"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "name": { "type": "string" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$" },
+        "status": { "enum": ["draft", "beta", "stable", "deprecated"] },
+        "description": { "type": "string" },
+        "guidelines": { "type": "string" },
+        "source": { "type": "object" }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type", "description"],
+        "properties": {
+          "type": { "enum": ["string", "boolean", "number", "enum", "icon", "slot", "event"] },
+          "values": { "type": "array", "minItems": 1 },
+          "default": {},
+          "required": { "type": "boolean" },
+          "description": { "type": "string" },
+          "rules": { "type": "array", "items": { "type": "string" } },
+          "platforms": { "type": "object", "additionalProperties": { "type": "string" } }
+        },
+        "if": { "properties": { "type": { "const": "enum" } } },
+        "then": { "required": ["values"] }
+      }
+    },
+    "variants": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["description", "states"],
+        "properties": {
+          "description": { "type": "string" },
+          "usage": { "type": "string" },
+          "states": {
+            "type": "object",
+            "required": ["default"],
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/ref" }
+            }
+          }
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "required": ["component"],
+      "properties": { "component": { "$ref": "#/$defs/group" } }
+    },
+    "accessibility": {
+      "type": "object",
+      "required": ["standard", "role", "name", "rules"],
+      "properties": {
+        "standard": { "const": "WCAG 2.2 AA" },
+        "role": { "type": "string" },
+        "name": { "type": "string" },
+        "keyboard": { "type": "array", "items": { "type": "object", "required": ["key", "action"] } },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "criterion", "requirement"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+              "criterion": { "type": "string", "pattern": "^\\d\\.\\d\\.\\d{1,2}$" },
+              "requirement": { "type": "string" },
+              "check": {
+                "oneOf": [
+                  { "type": "object", "required": ["type", "foreground", "background", "min"], "properties": { "type": { "const": "contrast" } } },
+                  { "type": "object", "required": ["type", "token", "min"], "properties": { "type": { "const": "minSize" } } },
+                  { "type": "object", "required": ["type", "property", "when"], "properties": { "type": { "const": "requiredWhen" } } }
+                ]
+              },
+              "result": {
+                "type": "object",
+                "required": ["status"],
+                "properties": { "status": { "enum": ["pass", "fail", "fixed"] }, "value": { "type": "number" }, "note": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "ref": { "type": "string", "pattern": "^\\{[a-z][A-Za-z0-9.-]*\\}$" },
+    "token": {
+      "type": "object",
+      "required": ["$type", "$value"],
+      "properties": {
+        "$type": { "enum": ["color", "dimension", "number", "fontWeight", "duration", "shadow"] },
+        "$value": {},
+        "$description": { "type": "string" }
+      }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": { "anyOf": [{ "$ref": "#/$defs/token" }, { "$ref": "#/$defs/group" }] }
+    }
+  }
+}

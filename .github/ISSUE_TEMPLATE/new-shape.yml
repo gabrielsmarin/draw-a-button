@@ -1,0 +1,9 @@
+name: New shape or rule
+description: Propose a shape the reader should understand, or a new guardrail.
+labels: [proposal]
+body:
+  - type: textarea
+    attributes: { label: The shape or rule, description: How should it be detected, and what should it produce? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Why it matters, description: A real product or design system that needs it. }

@@ -1,0 +1,12 @@
+name: Bug
+description: The sketch was read wrong, or the output breaks a rule.
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What you drew and the colour, description: A screenshot or the points JSON helps. }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What you expected }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Browser and device }
