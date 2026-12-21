@@ -2,6 +2,8 @@
 
 Sketch a button. Pick one colour. Get the whole system.
 
+Why it exists, and the thinking behind the Component Contract: [Draw a button, get a system](https://gabrielmarin.co/draw-a-button), an essay by Gabriel Marin. Try it live on [gabrielmarin.co](https://gabrielmarin.co).
+
 Draw a Button reads a hand-drawn shape (square, rounded or pill; text or icon only), takes one brand colour, and builds an accessible button family from it: fills, hover and pressed states, text tones, sizes, and the guardrails that keep it inside WCAG. It exports the result the way design systems use it:
 
 - **Tokens** in the W3C DTCG format, for Figma Variables, Tokens Studio or Style Dictionary
